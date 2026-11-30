@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clang main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 06:01+0000\n"
+"POT-Creation-Date: 2026-11-30 20:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -86,26 +86,37 @@ msgstr ""
 #: ../../../ClangLinkerWrapper.md:80
 msgid ""
 "The linker wrapper will link extracted device code that is compatible with "
-"each other. Generally, this requires that the target triple and architecture "
-"match. An exception is made when the architecture is listed as `generic`, "
-"which will cause it be linked with any other device code with the same "
-"target triple."
+"each other. Generally, this requires that the target triple, the "
+"architecture and the optional `code` list match. An exception is made when "
+"the architecture is listed as `generic`, which will cause it to be linked "
+"with any other device code with the same target triple. The exception only "
+"goes one way: device code with a `code` list is not linked into `generic` "
+"device code."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:85
+#: ../../../ClangLinkerWrapper.md:88
+msgid ""
+"The `code` list is only needed when the architecture is a virtual one that "
+"several devices share, and it names the real devices to compile the device "
+"code for ahead of time. Currently, only SYCL device code for Intel GPUs has "
+"a `code` list: the architecture is an IGCA target, e.g. `igca_30r`, and "
+"`code` lists its Intel GPUs, e.g. `xe-mtl-u`."
+msgstr ""
+
+#: ../../../ClangLinkerWrapper.md:95
 msgid "Debugging"
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:87
+#: ../../../ClangLinkerWrapper.md:97
 msgid ""
 "The linker wrapper performs a lot of steps internally, such as input "
 "matching, symbol resolution, and image registration. This makes it difficult "
 "to debug in some scenarios. The behavior of the linker-wrapper is controlled "
-"mostly through metadata, described in [Clang documentation](OffloadingDesign."
-"md)."
+"mostly through metadata, described in [Clang documentation]"
+"(OffloadingDesign.md)."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:92
+#: ../../../ClangLinkerWrapper.md:102
 msgid ""
 "The individual tool invocations the wrapper performs can be printed with the "
 "`--wrapper-verbose` flag, and the intermediate files they operate on can be "
@@ -114,18 +125,18 @@ msgid ""
 "shows the sequence for a single OpenMP image."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:121
+#: ../../../ClangLinkerWrapper.md:131
 msgid ""
 "To replace the output of a single stage, edit the relevant intermediate file "
 "and re-run the remaining commands. To bypass the device link entirely and "
 "substitute a pre-built image, use the `--override-image=<kind>=<file>` flag."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:125
+#: ../../../ClangLinkerWrapper.md:135
 msgid "Example"
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:127
+#: ../../../ClangLinkerWrapper.md:137
 msgid ""
 "This tool links object files with offloading images embedded within it using "
 "the `-fembed-offload-object` flag in Clang. Given an input file containing "
