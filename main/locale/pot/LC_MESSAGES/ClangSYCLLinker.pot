@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clang main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-19 13:03+0000\n"
+"POT-Creation-Date: 2026-11-30 20:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -63,66 +63,66 @@ msgid ""
 "'opencl-aot'."
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:59
+#: ../../../ClangSYCLLinker.md:66
 msgid "Library Linking"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:61
+#: ../../../ClangSYCLLinker.md:68
 msgid ""
 "Device bitcode libraries can be packaged into archive libraries (`.a` files) "
 "using `llvm-ar` and linked using the `-l` option:"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:69
+#: ../../../ClangSYCLLinker.md:76
 msgid "The linker supports standard archive library search semantics:"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:71
+#: ../../../ClangSYCLLinker.md:78
 msgid ""
 "`-l <name>` searches for `lib<name>.a` in the directories specified by `-L`"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:72
+#: ../../../ClangSYCLLinker.md:79
 msgid "`-l :<exact-name>` searches for the exact filename in the `-L` paths"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:73
+#: ../../../ClangSYCLLinker.md:80
 msgid ""
 "Absolute paths can be passed as positional arguments: `clang-sycl-linker "
-"input.bc /path/to/libdevice.a`"
+"input.bc /path/to/libdevice.a -o output.bin`"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:75
+#: ../../../ClangSYCLLinker.md:82
 msgid ""
-"By default, archive linking is **lazy** - only archive members (individual `."
-"bc` files) that resolve undefined symbols are extracted and linked. This "
+"By default, archive linking is **lazy** - only archive members (individual "
+"`.bc` files) that resolve undefined symbols are extracted and linked. This "
 "happens at file granularity: if any symbol in a `.bc` file is needed, all "
 "symbols in that file are included. The linker uses a symbol-driven fixed-"
 "point algorithm: it repeatedly scans archives to extract members that "
 "resolve currently undefined symbols until no more extractions occur."
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:82
+#: ../../../ClangSYCLLinker.md:89
 msgid ""
 "To force extraction of all archive members regardless of symbol resolution, "
 "use `--whole-archive`:"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:89
+#: ../../../ClangSYCLLinker.md:96
 msgid ""
 "The `-u <symbol>` option can be used to force a symbol to be undefined, "
 "which can trigger extraction of archive members that define that symbol:"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:96
+#: ../../../ClangSYCLLinker.md:103
 msgid "Examples"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:98
+#: ../../../ClangSYCLLinker.md:105
 msgid "Basic Usage"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:100
+#: ../../../ClangSYCLLinker.md:107
 msgid ""
 "This tool is intended to be invoked when targeting any of the target "
 "offloading toolchains. When the --sycl-link option is passed to the clang "
@@ -132,11 +132,30 @@ msgid ""
 "and linked with host code to generate the final executable."
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:111
+#: ../../../ClangSYCLLinker.md:118
+msgid "Specifying a virtual architecture and real devices"
+msgstr ""
+
+#: ../../../ClangSYCLLinker.md:120
+msgid ""
+"`--arch` can name a virtual architecture, which several real devices share. "
+"`--code` then names the real devices to compile the device code for ahead of "
+"time."
+msgstr ""
+
+#: ../../../ClangSYCLLinker.md:124
+msgid ""
+"For example, for an IGCA target, such as `igca_30r`, the device image is "
+"compiled ahead of time for the Intel GPUs given with `--code`, with a single "
+"ocloc call, or, if no `--code` is given, kept as SPIR-V to be compiled just "
+"in time by the runtime:"
+msgstr ""
+
+#: ../../../ClangSYCLLinker.md:133
 msgid "Linking with Device Libraries"
 msgstr ""
 
-#: ../../../ClangSYCLLinker.md:113
+#: ../../../ClangSYCLLinker.md:135
 msgid ""
 "To link device bitcode libraries, first package them into archive files:"
 msgstr ""
