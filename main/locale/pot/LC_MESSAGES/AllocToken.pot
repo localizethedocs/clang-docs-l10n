@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clang main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 06:01+0000\n"
+"POT-Creation-Date: 2026-12-07 21:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -76,8 +76,8 @@ msgstr ""
 #: ../../../AllocToken.md:31
 msgid ""
 "Other token ID assignment modes are supported, but they may be subject to "
-"change or removal. These may (experimentally) be selected with `-Xclang -"
-"falloc-token-mode=<mode>`:"
+"change or removal. These may (experimentally) be selected with `-Xclang "
+"-falloc-token-mode=<mode>`:"
 msgstr ""
 
 #: ../../../AllocToken.md:35
@@ -229,24 +229,26 @@ msgstr ""
 #: ../../../AllocToken.md:174
 msgid ""
 "Note: Even in the default mode (without `-fsanitize-alloc-token-extended`), "
-"an *inline* allocation wrapper marked with the [malloc][malloc-attribute] or "
-"[alloc_size][alloc-size-attribute] attribute is supported if it is inlined "
-"into its caller: the inferred token is propagated to the allocation call the "
-"wrapper returns, which is then instrumented normally. Wrappers that are not "
-"inlined still require `-fsanitize-alloc-token-extended`."
-msgstr ""
-
-#: ../../../AllocToken.md:185
-msgid "Disabling Instrumentation"
+"an *inline* allocation wrapper marked with the [malloc][malloc-attribute], "
+"`malloc_span`, or [alloc_size][alloc-size-attribute] attribute is supported "
+"if it is inlined into its caller: the inferred token is propagated to the "
+"allocation call the wrapper returns, which is then instrumented normally. "
+"The wrapper must return the allocation call's result unchanged; a span "
+"assembled from its fields is not supported. Wrappers that are not inlined "
+"still require `-fsanitize-alloc-token-extended`."
 msgstr ""
 
 #: ../../../AllocToken.md:187
+msgid "Disabling Instrumentation"
+msgstr ""
+
+#: ../../../AllocToken.md:189
 msgid ""
 "To exclude specific functions from instrumentation, you can use the "
 "`no_sanitize(\"alloc-token\")` attribute:"
 msgstr ""
 
-#: ../../../AllocToken.md:197
+#: ../../../AllocToken.md:199
 msgid ""
 "Note: Independent of any given allocator support, the instrumentation aims "
 "to remain performance neutral. As such, `no_sanitize(\"alloc-token\")` "
@@ -255,28 +257,28 @@ msgid ""
 "`noinline`."
 msgstr ""
 
-#: ../../../AllocToken.md:203
+#: ../../../AllocToken.md:205
 msgid ""
 "The `__attribute__((disable_sanitizer_instrumentation))` is also supported "
 "to disable this and other sanitizer instrumentations."
 msgstr ""
 
-#: ../../../AllocToken.md:206
+#: ../../../AllocToken.md:208
 msgid "Suppressions File (Ignorelist)"
 msgstr ""
 
-#: ../../../AllocToken.md:208
+#: ../../../AllocToken.md:210
 msgid ""
 "AllocToken respects the `src` and `fun` entity types in the {doc}"
 "`SanitizerSpecialCaseList`, which can be used to omit specified source files "
 "or functions from instrumentation."
 msgstr ""
 
-#: ../../../AllocToken.md:225
+#: ../../../AllocToken.md:227
 msgid "Conditional Compilation with `__SANITIZE_ALLOC_TOKEN__`"
 msgstr ""
 
-#: ../../../AllocToken.md:227
+#: ../../../AllocToken.md:229
 msgid ""
 "In some cases, one may need to execute different code depending on whether "
 "AllocToken instrumentation is enabled. The `__SANITIZE_ALLOC_TOKEN__` macro "

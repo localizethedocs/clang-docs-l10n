@@ -1,0 +1,181 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2007-2026, The Clang Team
+# This file is distributed under the same license as the Clang package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Clang main\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 21:12+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ../../../SourceFortification.md:1
+msgid "Source Fortification"
+msgstr ""
+
+#: ../../../SourceFortification.md:3
+msgid "Introduction"
+msgstr ""
+
+#: ../../../SourceFortification.md:5
+msgid ""
+"Clang provides built-in compile-time source fortification diagnostics under "
+"{ref}`-Wfortify-source` (enabled by default) to catch buffer overflows, "
+"format string truncations, and invalid arguments in calls to supported C and "
+"POSIX library functions."
+msgstr ""
+
+#: ../../../SourceFortification.md:10
+msgid ""
+"`-Wfortify-source` diagnoses calls when buffer sizes and access lengths (or "
+"argument values) can be constant-evaluated. It does not flag cases where "
+"proving an overflow requires optimizations (such as inlining, constant "
+"propagation, or value-range analysis)."
+msgstr ""
+
+#: ../../../SourceFortification.md:15
+msgid "Supported Checks"
+msgstr ""
+
+#: ../../../SourceFortification.md:17
+msgid "`-Wfortify-source` can diagnose:"
+msgstr ""
+
+#: ../../../SourceFortification.md:19
+msgid ""
+"**Destination buffer overflows and format truncation**: When a constant-"
+"evaluated size argument, source string literal length, or minimum output "
+"length of a string literal format string exceeds the known size of the "
+"destination buffer (or, for bounded format functions, exceeds the constant-"
+"evaluated size bound):"
+msgstr ""
+
+#: ../../../SourceFortification.md:24
+msgid ""
+"`<string.h>` / `<strings.h>`: `memcpy`, `memmove`, `memset`, `mempcpy`, "
+"`bcopy`, `bzero`, `strcpy`, `stpcpy`, `strcat`, `strncpy`, `stpncpy`, "
+"`strncat`, `strlcpy`, `strlcat` (and their `__builtin_` variants)."
+msgstr ""
+
+#: ../../../SourceFortification.md:27
+msgid ""
+"`<stdio.h>`: `sprintf`, `vsprintf`, `snprintf`, `vsnprintf` (format overflow "
+"and truncation are also controlled by {ref}`-Wformat-overflow` and {ref}`-"
+"Wformat-truncation`), `scanf`, `fscanf`, `sscanf`, `fgets`, `fread`."
+msgstr ""
+
+#: ../../../SourceFortification.md:30
+msgid "`<poll.h>`: `poll`, `ppoll`, `ppoll64`."
+msgstr ""
+
+#: ../../../SourceFortification.md:31
+msgid "`<sys/socket.h>`: `recv`, `recvfrom`."
+msgstr ""
+
+#: ../../../SourceFortification.md:33
+msgid ""
+"**Source buffer overreads**: When a constant-evaluated byte count exceeds "
+"the known size of the source buffer:"
+msgstr ""
+
+#: ../../../SourceFortification.md:35
+msgid "`<stdio.h>`: `fwrite`."
+msgstr ""
+
+#: ../../../SourceFortification.md:36
+msgid "`<sys/socket.h>`: `send`, `sendto`."
+msgstr ""
+
+#: ../../../SourceFortification.md:38
+msgid "**Invalid constant arguments**:"
+msgstr ""
+
+#: ../../../SourceFortification.md:39
+msgid ""
+"`<sys/stat.h>`: `umask` when called with constant mode bits outside `0777` "
+"that are silently ignored."
+msgstr ""
+
+#: ../../../SourceFortification.md:42
+msgid "Related Diagnostic Flags"
+msgstr ""
+
+#: ../../../SourceFortification.md:44
+msgid ""
+"Several closely related compile-time bounds checks are controlled by "
+"separate diagnostic groups:"
+msgstr ""
+
+#: ../../../SourceFortification.md:47
+msgid ""
+"{ref}`-Wformat-overflow` and {ref}`-Wformat-truncation`: Enabled as "
+"subgroups of `-Wfortify-source`; control format-string destination overflow "
+"and truncation warnings for `sprintf`, `vsprintf`, `snprintf`, and "
+"`vsnprintf`."
+msgstr ""
+
+#: ../../../SourceFortification.md:50
+msgid ""
+"{ref}`-Wbuiltin-memcpy-chk-size`: Diagnoses when a constant-evaluated byte "
+"count passed to most `__builtin___*_chk` functions exceeds the constant-"
+"evaluated destination object size."
+msgstr ""
+
+#: ../../../SourceFortification.md:53
+msgid ""
+"{ref}`-Wstringop-overread`: Diagnoses when a constant-evaluated byte count "
+"passed to memory functions (such as `memcpy`, `memmove`, `mempcpy`, `bcopy`, "
+"`memchr`, `memcmp`, and `bcmp`) exceeds the known size of the source buffer."
+msgstr ""
+
+#: ../../../SourceFortification.md:57
+msgid "Differences from `_FORTIFY_SOURCE`"
+msgstr ""
+
+#: ../../../SourceFortification.md:59
+msgid ""
+"The [`_FORTIFY_SOURCE`](https://sourceware.org/glibc/manual/latest/html_node/"
+"Source-Fortification.html) macro in C standard libraries (such as glibc and "
+"Android's Bionic) hardens calls to C and POSIX functions by rewriting them "
+"in system headers into fortified wrappers and `__builtin___*_chk` intrinsics "
+"(typically when optimization is enabled), combining compile-time diagnostics "
+"with runtime bounds checks. Clang's `-Wfortify-source` flag differs from `-"
+"D_FORTIFY_SOURCE` in a few ways:"
+msgstr ""
+
+#: ../../../SourceFortification.md:67
+msgid ""
+"**Compile-time warnings only vs. runtime bounds checks**: `-Wfortify-source` "
+"is purely a compile-time diagnostic flag; it checks direct calls to "
+"recognized library functions (as well as `__builtin___*_chk` builtins) "
+"without altering generated code. By contrast, `-D_FORTIFY_SOURCE` can also "
+"insert runtime bounds checks that abort if an overflow is detected at "
+"runtime."
+msgstr ""
+
+#: ../../../SourceFortification.md:74
+msgid ""
+"**Constant evaluation vs. post-optimization checks**: `-Wfortify-source` is "
+"enabled by default even at `-O0` and without `-D_FORTIFY_SOURCE`, making "
+"warnings fast, consistent across build configurations, and free of false "
+"positives from control-flow transformations (such as jump threading or loop "
+"unrolling). Conversely, `-Wfortify-source` only diagnoses calls whose buffer "
+"and access sizes can be constant-evaluated directly, whereas `-"
+"D_FORTIFY_SOURCE` (when compiled with `-O1` or higher) can diagnose "
+"additional overflows at compile time after optimizations (for example, via "
+"`warning` or `error` function attributes)."
+msgstr ""
+
+#: ../../../SourceFortification.md:84
+msgid ""
+"**Function coverage**: `-Wfortify-source` does not yet cover the full set of "
+"functions that `-D_FORTIFY_SOURCE` does, though expanding coverage is a "
+"[work in progress](https://github.com/llvm/llvm-project/issues/142230)."
+msgstr ""
