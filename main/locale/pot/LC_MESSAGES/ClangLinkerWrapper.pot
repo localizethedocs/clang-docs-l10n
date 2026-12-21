@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clang main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 06:01+0000\n"
+"POT-Creation-Date: 2026-12-21 17:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -47,18 +47,18 @@ msgid ""
 "only for the linker wrapper will be forwarded to the wrapped linker job."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:57
+#: ../../../ClangLinkerWrapper.md:59
 msgid ""
 "The linker wrapper will generate the appropriate runtime calls to register "
 "the generated device binary with the offloading runtime. To do this step "
 "manually we provide the `llvm-offload-wrapper` utility."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:61
+#: ../../../ClangLinkerWrapper.md:63
 msgid "Relocatable Linking"
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:63
+#: ../../../ClangLinkerWrapper.md:65
 msgid ""
 "The `clang-linker-wrapper` handles linking embedded device code and then "
 "registering it with the appropriate runtime. Normally, this is only done "
@@ -68,7 +68,7 @@ msgid ""
 "offloading toolchain."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:70
+#: ../../../ClangLinkerWrapper.md:72
 msgid ""
 "When using a relocatable link with `-r`, the `clang-linker-wrapper` will "
 "perform the device linking and registration eagerly. This will remove the "
@@ -79,33 +79,67 @@ msgid ""
 "device code so that it can be linked later."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:78
+#: ../../../ClangLinkerWrapper.md:80
 msgid "Matching"
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:80
+#: ../../../ClangLinkerWrapper.md:82
 msgid ""
 "The linker wrapper will link extracted device code that is compatible with "
-"each other. Generally, this requires that the target triple and architecture "
-"match. An exception is made when the architecture is listed as `generic`, "
-"which will cause it be linked with any other device code with the same "
-"target triple."
+"each other. Generally, this requires that the target triple, the "
+"architecture and the optional `code` list match. An exception is made when "
+"the architecture is listed as `generic`, which will cause it to be linked "
+"with any other device code with the same target triple. The exception only "
+"goes one way: device code with a `code` list is not linked into `generic` "
+"device code."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:85
+#: ../../../ClangLinkerWrapper.md:90
+msgid ""
+"The `code` list is only needed when the architecture is a virtual one that "
+"several devices share, and it names the real devices to compile the device "
+"code for ahead of time. Currently, only SYCL device code for Intel GPUs has "
+"a `code` list: the architecture is an IGCA target, e.g. `igca_30r`, and "
+"`code` lists its Intel GPUs, e.g. `xe-mtl-u`."
+msgstr ""
+
+#: ../../../ClangLinkerWrapper.md:97
+msgid "Virtual Architecture Images"
+msgstr ""
+
+#: ../../../ClangLinkerWrapper.md:99
+msgid ""
+"The `embed-virtual-arch` string entry in an image's offload binary metadata "
+"records whether to embed the virtual architecture code (e.g. SPIR-V) "
+"alongside the code compiled ahead of time: `1` to embed it, `0` to drop it. "
+"A missing entry means the default for the image's offload kind. The driver "
+"writes the entry only when it differs from that default. Any other value, "
+"including an empty one, is an error."
+msgstr ""
+
+#: ../../../ClangLinkerWrapper.md:106
+msgid ""
+"Within a link group, generic images (`arch=generic`, e.g. from objects "
+"compiled without `--offload-arch`) are ignored. Currently only SYCL acts on "
+"this entry: if all other images ask to drop the virtual architecture code, "
+"the linker wrapper passes `--no-embed-virtual-arch` to `clang-sycl-linker`. "
+"If only some of them do, it warns and does not pass the flag."
+msgstr ""
+
+#: ../../../ClangLinkerWrapper.md:112
 msgid "Debugging"
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:87
+#: ../../../ClangLinkerWrapper.md:114
 msgid ""
 "The linker wrapper performs a lot of steps internally, such as input "
 "matching, symbol resolution, and image registration. This makes it difficult "
 "to debug in some scenarios. The behavior of the linker-wrapper is controlled "
-"mostly through metadata, described in [Clang documentation](OffloadingDesign."
-"md)."
+"mostly through metadata, described in [Clang documentation]"
+"(OffloadingDesign.md)."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:92
+#: ../../../ClangLinkerWrapper.md:119
 msgid ""
 "The individual tool invocations the wrapper performs can be printed with the "
 "`--wrapper-verbose` flag, and the intermediate files they operate on can be "
@@ -114,21 +148,31 @@ msgid ""
 "shows the sequence for a single OpenMP image."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:121
+#: ../../../ClangLinkerWrapper.md:148
 msgid ""
 "To replace the output of a single stage, edit the relevant intermediate file "
 "and re-run the remaining commands. To bypass the device link entirely and "
 "substitute a pre-built image, use the `--override-image=<kind>=<file>` flag."
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:125
+#: ../../../ClangLinkerWrapper.md:152
 msgid "Example"
 msgstr ""
 
-#: ../../../ClangLinkerWrapper.md:127
+#: ../../../ClangLinkerWrapper.md:154
 msgid ""
 "This tool links object files with offloading images embedded within it using "
 "the `-fembed-offload-object` flag in Clang. Given an input file containing "
 "the magic section we can pass it to this tool to extract the data contained "
 "at that section and run a device linking job on it."
+msgstr ""
+
+#: ../../../ClangLinkerWrapper.md:163
+msgid ""
+"For an MSVC-style linker (`link.exe`, `lld-link`), pass `--linker-"
+"flavor=msvc` so that options such as `-libpath:` are understood and options "
+"such as `-link` and `-LTCG` are passed through unchanged, instead of being "
+"misread as `-l ink` and `-L TCG`. The host linker arguments are parsed as "
+"GNU-style (`ld`, `ld.lld`) by default. The Clang driver passes this option "
+"when it builds an MSVC-style link."
 msgstr ""

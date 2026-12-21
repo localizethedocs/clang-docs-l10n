@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Clang main\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-18 06:01+0000\n"
+"POT-Creation-Date: 2026-12-21 17:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -87,8 +87,8 @@ msgstr ""
 
 #: ../../../SourceBasedCodeCoverage.md:46
 msgid ""
-"To compile code with coverage enabled, pass `-fprofile-instr-generate -"
-"fcoverage-mapping` to the compiler:"
+"To compile code with coverage enabled, pass `-fprofile-instr-generate "
+"-fcoverage-mapping` to the compiler:"
 msgstr ""
 
 #: ../../../SourceBasedCodeCoverage.md:54
@@ -456,10 +456,12 @@ msgid ""
 "Export an `int __llvm_profile_runtime` symbol from each instrumented shared "
 "library and executable. When the linker finds a definition of this symbol, "
 "it knows to skip loading the object which contains the profiling runtime's "
-"static initializer."
+"static initializer. If adding such exports is difficult in your build "
+"system, an alternative is to compile all instrumented code with `-mllvm "
+"-instrprof-runtime-hook=false`."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:347
+#: ../../../SourceBasedCodeCoverage.md:349
 msgid ""
 "Include `<profile/instr_prof_interface.h>` to declare the profiling runtime "
 "APIs. (If including compiler interface headers is challenging in your build "
@@ -467,7 +469,7 @@ msgid ""
 "directly, using `extern \"C\"` in C++ files.)"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:351
+#: ../../../SourceBasedCodeCoverage.md:353
 msgid ""
 "Call `void __llvm_profile_initialize_file(void)` once from each instrumented "
 "executable. This function parses `LLVM_PROFILE_FILE`, sets the output path, "
@@ -477,14 +479,14 @@ msgid ""
 "anywhere so long as they precede all calls to `__llvm_profile_write_file`."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:357
+#: ../../../SourceBasedCodeCoverage.md:359
 msgid ""
 "Note: You can call `const char *__llvm_profile_get_filename(void)` to get "
 "the currently configured filename. This returns a `malloc`-allocated string "
 "that must be passed to `free()` (or a *static* `\"\"` on allocation failure)."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:360
+#: ../../../SourceBasedCodeCoverage.md:362
 msgid ""
 "Call `int __llvm_profile_write_file(void)` to write out a profile. This "
 "function returns 0 on success, and a non-zero value otherwise. Calling this "
@@ -492,11 +494,11 @@ msgid ""
 "profile."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:365
+#: ../../../SourceBasedCodeCoverage.md:367
 msgid "Using the profiling runtime without a filesystem"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:367
+#: ../../../SourceBasedCodeCoverage.md:369
 msgid ""
 "The profiling runtime also supports freestanding environments that lack a "
 "filesystem. The runtime ships as a static archive that's structured to make "
@@ -504,7 +506,7 @@ msgid ""
 "the client application uses."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:372
+#: ../../../SourceBasedCodeCoverage.md:374
 msgid ""
 "The first step is to export `__llvm_profile_runtime`, as above, to disable "
 "the default static initializers. Instead of calling the `*_file()` APIs "
@@ -513,33 +515,33 @@ msgid ""
 "control:"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:378
+#: ../../../SourceBasedCodeCoverage.md:380
 msgid ""
 "Call `uint64_t __llvm_profile_get_size_for_buffer(void)` to determine the "
 "size of the profile. You'll need to allocate a buffer of this size."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:380
+#: ../../../SourceBasedCodeCoverage.md:382
 msgid ""
 "Call `int __llvm_profile_write_buffer(char *Buffer)` to copy the current "
 "counters to `Buffer`, which is expected to already be allocated and big "
 "enough for the profile."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:383
+#: ../../../SourceBasedCodeCoverage.md:385
 msgid ""
 "Optionally, call `void __llvm_profile_reset_counters(void)` to reset the "
 "counters before entering a specific section to be profiled. This is only "
 "useful if there is some setup that should be excluded from the profile."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:387
+#: ../../../SourceBasedCodeCoverage.md:389
 msgid ""
 "You can also merge raw profile data from an existing buffer into the current "
 "process's in-memory counters:"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:390
+#: ../../../SourceBasedCodeCoverage.md:392
 msgid ""
 "Call `int __llvm_profile_check_compatibility(const char *ProfileData, "
 "uint64_t ProfileSize)` to verify that the raw profile in `ProfileData` (of "
@@ -548,7 +550,7 @@ msgid ""
 "success, and a non-zero value otherwise."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:395
+#: ../../../SourceBasedCodeCoverage.md:397
 msgid ""
 "Call `int __llvm_profile_merge_from_buffer(const char *ProfileData, uint64_t "
 "ProfileSize)` to merge the raw profile in `ProfileData` into the in-process "
@@ -557,11 +559,11 @@ msgid ""
 "zero value if the profile data is invalid or corrupted."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:401
+#: ../../../SourceBasedCodeCoverage.md:403
 msgid "Collecting coverage reports for the llvm project"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:403
+#: ../../../SourceBasedCodeCoverage.md:405
 msgid ""
 "To prepare a coverage report for llvm (and any of its sub-projects), add `-"
 "DLLVM_BUILD_INSTRUMENTED_COVERAGE=On` to the CMake configuration. Raw "
@@ -569,18 +571,18 @@ msgid ""
 "report, run `llvm/utils/prepare-code-coverage-artifact.py`."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:408
+#: ../../../SourceBasedCodeCoverage.md:410
 msgid ""
 "To specify an alternate directory for raw profiles, use `-"
 "DLLVM_PROFILE_DATA_DIR`. To change the size of the profile merge pool, use `-"
 "DLLVM_PROFILE_MERGE_POOL_SIZE`."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:412
+#: ../../../SourceBasedCodeCoverage.md:414
 msgid "Drawbacks and limitations"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:414
+#: ../../../SourceBasedCodeCoverage.md:416
 msgid ""
 "Prior to version 2.26, the GNU binutils BFD linker cannot link programs "
 "compiled with `-fcoverage-mapping` in its `--gc-sections` mode. Possible "
@@ -588,42 +590,42 @@ msgid ""
 "of BFD, or using the Gold linker."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:419
+#: ../../../SourceBasedCodeCoverage.md:421
 msgid ""
 "Code coverage does not handle unpredictable changes in control flow or stack "
 "unwinding in the presence of exceptions precisely. Consider the following "
 "function:"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:430
+#: ../../../SourceBasedCodeCoverage.md:432
 msgid ""
 "If the call to `may_throw()` propagates an exception into `f`, the code "
 "coverage tool may mark the `return` statement as executed even though it is "
 "not. A call to `longjmp()` can have similar effects."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:434
+#: ../../../SourceBasedCodeCoverage.md:436
 msgid "Clang implementation details"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:436
+#: ../../../SourceBasedCodeCoverage.md:438
 msgid ""
 "This section may be of interest to those wishing to understand or improve "
 "the clang code coverage implementation."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:439
+#: ../../../SourceBasedCodeCoverage.md:441
 msgid "Gap regions"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:441
+#: ../../../SourceBasedCodeCoverage.md:443
 msgid ""
 "Gap regions are source regions with counts. A reporting tool cannot set a "
 "line execution count to the count from a gap region unless that region is "
 "the only one on a line."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:445
+#: ../../../SourceBasedCodeCoverage.md:447
 msgid ""
 "Gap regions are used to eliminate unnatural artifacts in coverage reports, "
 "such as red \"unexecuted\" highlights present at the end of an otherwise "
@@ -631,11 +633,11 @@ msgid ""
 "that is otherwise not executed."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:450
+#: ../../../SourceBasedCodeCoverage.md:452
 msgid "Branch regions"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:452
+#: ../../../SourceBasedCodeCoverage.md:454
 msgid ""
 "When viewing branch coverage details in source-based file-level sub-views "
 "using `--show-branches`, it is recommended that users show all macro "
@@ -645,7 +647,7 @@ msgid ""
 "for a function or source file."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:459
+#: ../../../SourceBasedCodeCoverage.md:461
 msgid ""
 "Branch coverage is not tracked for constant folded branch conditions since "
 "branches are not generated for these cases. In the source-based file-level "
@@ -653,24 +655,24 @@ msgid ""
 "that users are informed about what happened."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:464
+#: ../../../SourceBasedCodeCoverage.md:466
 msgid ""
 "Branch coverage is tied directly to branch-generating conditions in the "
 "source code. Users should not see hidden branches that aren't actually tied "
 "to the source code."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:468
+#: ../../../SourceBasedCodeCoverage.md:470
 msgid "MC/DC Instrumentation"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:470
+#: ../../../SourceBasedCodeCoverage.md:472
 msgid ""
 "When instrumenting for Modified Condition/Decision Coverage (MC/DC) using "
 "the clang option `-fcoverage-mcdc`, there are two hard limits."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:473
+#: ../../../SourceBasedCodeCoverage.md:475
 msgid ""
 "The maximum number of terms is limited to 32767, which is practical for "
 "handwritten expressions. To be more restrictive in order to enforce coding "
@@ -679,14 +681,14 @@ msgid ""
 "DC coverage."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:478
+#: ../../../SourceBasedCodeCoverage.md:480
 msgid ""
 "The number of test vectors (the maximum number of possible combinations of "
 "expressions) is limited to 2,147,483,646. In this case, approximately 256MiB "
 "(==2GiB/8) is used to record test vectors."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:482
+#: ../../../SourceBasedCodeCoverage.md:484
 msgid ""
 "To reduce memory usage, users can limit the maximum number of test vectors "
 "per expression with `-Xclang -fmcdc-max-test-vectors=m`. If the number of "
@@ -695,7 +697,7 @@ msgid ""
 "coverage."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:488
+#: ../../../SourceBasedCodeCoverage.md:490
 msgid ""
 "The number of test vectors `m`, for `n` terms in an expression, can be `m <= "
 "2^n` in the theoretical worst case, but is usually much smaller. In simple "
@@ -704,17 +706,17 @@ msgid ""
 "vectors."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:494
+#: ../../../SourceBasedCodeCoverage.md:496
 msgid ""
 "Expressions such as `((a0 && b0) || (a1 && b1) || ...)` can cause the number "
 "of test vectors to increase exponentially."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:497
+#: ../../../SourceBasedCodeCoverage.md:499
 msgid "Switch statements"
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:499
+#: ../../../SourceBasedCodeCoverage.md:501
 msgid ""
 "The region mapping for a switch body consists of a gap region that covers "
 "the entire body (starting from the '{' in 'switch (...) {', and terminating "
@@ -723,7 +725,7 @@ msgid ""
 "to appear uncovered."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:504
+#: ../../../SourceBasedCodeCoverage.md:506
 msgid ""
 "When a switch case is visited, the parent region is extended: if the parent "
 "region has no start location, its start location becomes the start of the "
@@ -731,13 +733,13 @@ msgid ""
 "body, in which the switch body and the single case share a count."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:509
+#: ../../../SourceBasedCodeCoverage.md:511
 msgid ""
 "For switches with `CompoundStmt` bodies, a new region is created at the "
 "start of each switch case."
 msgstr ""
 
-#: ../../../SourceBasedCodeCoverage.md:512
+#: ../../../SourceBasedCodeCoverage.md:514
 msgid ""
 "Branch regions are also generated for each switch case, including the "
 "default case. If there is no explicitly defined default case in the source "
